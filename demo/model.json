@@ -1,0 +1,5 @@
+{
+  "MODEL_CHEAP": "deepseek/deepseek-v4.1-flash@reasoning_effort=low",
+  "MODEL_STRONG": "deepseek/deepseek-v4.1-flash@reasoning_effort=low",
+  "LLM_REASONING_EFFORT": ""
+}

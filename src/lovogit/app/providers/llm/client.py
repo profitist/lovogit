@@ -20,6 +20,7 @@ def create_update_model(
     role: Literal["extraction", "compare"],
     client: httpx.AsyncClient,
     callbacks: list[BaseCallbackHandler],
+    max_retries: int = 0,
 ) -> ChatOpenAI:
     return ChatOpenAI(
         model=settings.MODEL_CHEAP if role == "extraction" else settings.MODEL_STRONG,
@@ -28,7 +29,7 @@ def create_update_model(
         reasoning_effort=settings.LLM_REASONING_EFFORT or None,
         max_tokens=limits.UPDATE_MAX_TOKENS,
         timeout=limits.UPDATE_COMPARE_TIMEOUT,
-        max_retries=0,
+        max_retries=max_retries,
         http_async_client=client,
         callbacks=callbacks,
     )
