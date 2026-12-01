@@ -6,7 +6,6 @@
 
 # Python
 __pycache__/
-.ipynb_checkpoints/
 *.py[cod]
 *.egg-info/
 build/
@@ -21,6 +20,7 @@ htmlcov/
 
 # Локальные результаты ручных прогонов
 /artifacts/
+/demo/
 
 # Локальные базы данных
 *.db

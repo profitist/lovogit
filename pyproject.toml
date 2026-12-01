@@ -2,7 +2,6 @@
 name = "lovogit"
 version = "0.1.0"
 description = "Интеллектуальный мониторинг зависимостей Python-проектов"
-readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
     "aiosqlite>=0.22.0",
@@ -19,12 +18,4 @@ dependencies = [
     "code-symbol-index>=0.6.6",
     "pyletree>=2.7.0",
     "langchain-openai>=1.8.5",
-]
-
-[dependency-groups]
-demo = [
-    "ipykernel>=7.4.0",
-    "jupyterlab>=4.6.6",
-    "nbclient>=0.11.0",
-    "nbformat>=5.11.1",
 ]
