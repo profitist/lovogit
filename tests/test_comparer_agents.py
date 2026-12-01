@@ -1,7 +1,9 @@
 import json
 import subprocess
 import sys
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import Mock
 
 from langchain.agents.structured_output import StructuredOutputValidationError
@@ -72,6 +74,53 @@ class ComparerAgentTests(unittest.IsolatedAsyncioTestCase):
             )
         )
         self.assertNotIn("context", self.state)
+
+    async def test_context_can_recover_after_reading_missing_path(self):
+        context = {"usages": [], "related_tests": [], "analysis_complete": False}
+        model = ToolCallingModel(
+            responses=[
+                AIMessage(
+                    "",
+                    tool_calls=[
+                        {
+                            "name": "read_file",
+                            "args": {"path": "snapshot/app.py"},
+                            "id": "missing",
+                        }
+                    ],
+                ),
+                AIMessage(
+                    "",
+                    tool_calls=[
+                        {
+                            "name": "read_file",
+                            "args": {"path": "app.py"},
+                            "id": "corrected",
+                        }
+                    ],
+                ),
+                AIMessage(
+                    "",
+                    tool_calls=[
+                        {"name": "ContextResult", "args": context, "id": "context"}
+                    ],
+                ),
+            ]
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "app.py").write_text("import httpx")
+            toolkit = Toolkit(Mock(spec=RepoIndex, index=Mock(root=root)))
+            result = await collect_context(self.state, model=model, toolkit=toolkit)
+        self.assertEqual(result["context"], context)
+        messages = [
+            message
+            for message in model.seen_messages[-1]
+            if isinstance(message, ToolMessage)
+        ]
+        self.assertEqual(messages[0].status, "error")
+        self.assertIn("file not found", messages[0].content)
+        self.assertEqual(messages[1].content, "import httpx")
 
     async def test_other_stages_use_their_prompts_and_repository_tools(self):
         for stage, instruction in (

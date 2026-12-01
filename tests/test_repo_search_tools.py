@@ -1,4 +1,7 @@
+import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from unittest.mock import Mock, create_autospec
 
 from code_symbol_index import Repository
@@ -70,3 +73,42 @@ class RepoSearchToolsTests(unittest.TestCase):
             item.name: item for item in create_repo_search_tools(Toolkit(repo_index))
         }
         self.assertEqual(tools["get_tree"].invoke({}), "repository tree")
+
+    def test_missing_file_returns_recoverable_error_without_changing_schema(self):
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Mock(spec=Repository)
+            repo.root = Path(directory)
+            (repo.root / "app.py").write_text("import httpx")
+            actual = {
+                item.name: item
+                for item in create_repo_search_tools(
+                    Toolkit(Mock(spec=RepoIndex, index=repo))
+                )
+            }
+            self.assertIn(
+                "path",
+                actual["read_file"].args_schema.model_json_schema()["properties"],
+            )
+            message = actual["read_file"].invoke({"path": "snapshot/app.py"})
+            self.assertIn("file not found", message)
+            self.assertIn("relative to the repository root", message)
+            self.assertEqual(
+                actual["read_file"].invoke({"path": "app.py"}), "import httpx"
+            )
+            with self.assertRaisesRegex(ValueError, "outside repository"):
+                actual["read_file"].invoke({"path": "../app.py"})
+
+
+class AsyncRepoSearchToolsTests(unittest.IsolatedAsyncioTestCase):
+    async def test_worker_missing_file_is_returned_to_agent(self):
+        repo = Mock(spec=Repository)
+        repo.root = Path("/missing-demo-root")
+        with ThreadPoolExecutor(max_workers=1) as executor:
+            tools = {
+                item.name: item
+                for item in create_repo_search_tools(
+                    Toolkit(Mock(spec=RepoIndex, index=repo)), executor=executor
+                )
+            }
+            response = await tools["read_file"].ainvoke({"path": "snapshot/app.py"})
+        self.assertIn("file not found", response)

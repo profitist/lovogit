@@ -10,6 +10,16 @@ For each change:
 3. Read the surrounding code to verify that each match relates to the updated dependency. A matching name alone is insufficient.
 4. Record relevant locations and the evidence connecting them to the dependency change.
 
+File paths are relative to the repository root. The root heading in get_tree is
+only a display label, not a path prefix. If a file read reports a missing path,
+check the tree and correct the path. Do not invent alternate directories.
+search_text searches indexed symbol text, not all literal occurrences in every
+file. Empty results alone are insufficient: inspect the tree and read candidate
+Python files. Once the relevant code and coverage are established, return the
+structured result instead of repeating searches. For a removed argument, list
+actual call sites with 1-based line numbers, not unchanged imports or dependency
+declarations. Keep supporting context in the reason for each call site.
+
 For each candidate, report:
 - File path and line numbers.
 - Enclosing function or class, where applicable.
