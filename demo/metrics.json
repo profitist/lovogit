@@ -1,0 +1,233 @@
+{
+  "document_url": "https://chatgpt.com/space/page_e60f8202fd608191bd0c212e14d10065",
+  "measurement": {
+    "evaluation_id": "20261130T175751Z-demo-evaluation-rcoc24_j",
+    "metric": "proxies_scenario_success_rate",
+    "results": [
+      {
+        "success": false,
+        "reason": "ожидалось [('app.py', 5)], получено [('app.py', 1), ('app.py', 5)]",
+        "actual": [
+          [
+            "app.py",
+            1
+          ],
+          [
+            "app.py",
+            5
+          ]
+        ],
+        "case": "client_proxies",
+        "run_id": "20261130T175751Z-demo-client-proxies-2y68hti8",
+        "seconds": 40.467010249998566
+      },
+      {
+        "success": true,
+        "reason": "верные координаты и источник",
+        "actual": [
+          [
+            "app.py",
+            5
+          ]
+        ],
+        "case": "async_client_proxies",
+        "run_id": "20261130T175831Z-demo-async-client-proxies-zrlr83uf",
+        "seconds": 30.62778724999953
+      },
+      {
+        "success": false,
+        "reason": "ожидалось [('app.py', 5)], получено [('app.py', 1), ('app.py', 4)]",
+        "actual": [
+          [
+            "app.py",
+            1
+          ],
+          [
+            "app.py",
+            4
+          ]
+        ],
+        "case": "alias_proxies",
+        "run_id": "20261130T175902Z-demo-alias-proxies-yh4taab1",
+        "seconds": 23.355985041998792
+      },
+      {
+        "success": false,
+        "reason": "ошибка или неполный поиск",
+        "actual": [],
+        "case": "supported_proxy",
+        "run_id": "20261130T175925Z-demo-supported-proxy-h5ug10e1",
+        "seconds": 37.125331374998495
+      },
+      {
+        "success": false,
+        "reason": "ошибка или неполный поиск",
+        "actual": [],
+        "case": "plain_client",
+        "run_id": "20261130T180002Z-demo-plain-client-4wagzs5s",
+        "seconds": 33.930086166001274
+      },
+      {
+        "success": false,
+        "reason": "ожидалось [], получено [('app.py', 5)]",
+        "actual": [
+          [
+            "app.py",
+            5
+          ]
+        ],
+        "case": "text_only_proxies",
+        "run_id": "20261130T180036Z-demo-text-only-proxies-ldud5diu",
+        "seconds": 22.387821874999645
+      }
+    ],
+    "successes": 1
+  },
+  "model": "deepseek/deepseek-v4.1-flash@reasoning_effort=low",
+  "manual_review": "Reviewed all six outputs and failure reasons; AsyncClient call at app.py:5 and its release quote confirmed; strict scoring unchanged",
+  "previous_measurements": [
+    {
+      "evaluation_id": "20261130T171959Z-demo-evaluation-2sc_wu_n",
+      "metric": "proxies_scenario_success_rate",
+      "results": [
+        {
+          "success": false,
+          "reason": "ожидалось [('app.py', 5)], получено [('app.py', 5), ('requirements.txt', 1)]",
+          "actual": [
+            [
+              "app.py",
+              5
+            ],
+            [
+              "requirements.txt",
+              1
+            ]
+          ],
+          "case": "client_proxies",
+          "run_id": "20261130T171959Z-demo-client-proxies-g0y511eb",
+          "seconds": 38.603593874999206
+        },
+        {
+          "success": false,
+          "reason": "ожидалось [('app.py', 5)], получено [('app.py', 4), ('requirements.txt', 1)]",
+          "actual": [
+            [
+              "app.py",
+              4
+            ],
+            [
+              "requirements.txt",
+              1
+            ]
+          ],
+          "case": "async_client_proxies",
+          "run_id": "20261130T172038Z-demo-async-client-proxies-pyioavgf",
+          "seconds": 30.561070209001628
+        },
+        {
+          "success": false,
+          "reason": "ожидалось [('app.py', 5)], получено [('app.py', 4)]",
+          "actual": [
+            [
+              "app.py",
+              4
+            ]
+          ],
+          "case": "alias_proxies",
+          "run_id": "20261130T172108Z-demo-alias-proxies-3t7lxvp6",
+          "seconds": 34.19024566600092
+        },
+        {
+          "success": false,
+          "reason": "ошибка или неполный поиск",
+          "actual": [],
+          "case": "supported_proxy",
+          "run_id": "20261130T172142Z-demo-supported-proxy-059yhyfx",
+          "seconds": 43.437287542001286
+        },
+        {
+          "success": false,
+          "reason": "ошибка или неполный поиск",
+          "actual": [],
+          "case": "plain_client",
+          "run_id": "20261130T172226Z-demo-plain-client-jsyloue_",
+          "seconds": 22.094415083000058
+        },
+        {
+          "success": false,
+          "reason": "ошибка или неполный поиск",
+          "actual": [],
+          "case": "text_only_proxies",
+          "run_id": "20261130T172248Z-demo-text-only-proxies-5dpg7gtt",
+          "seconds": 42.10937875000127
+        }
+      ],
+      "successes": 0
+    }
+  ],
+  "measurement_context": {
+    "criterion": "unchanged strict exact-call-line match; all six cases retained",
+    "files_sha256": {
+      "demo/cases.json": "4a976b65510d6cb79104b2d42f2c58755541b7d9ca473cfdd45b24d7c0bf36b3",
+      "demo/model.json": "bb647f0b8114051930c987c15b2fca6f2782cfdd015fe012dffde03a24cd9822",
+      "demo/runner.py": "2d0cf85163b63c00b4340ac9ff6fedefdd8e6e0c216f0fbeb37abee5d46a4095",
+      "demo/evaluate.py": "13ae0fd2968bac6c7bc9f3d0ddbd10e17b8df91bec42cbf762aeb7a87ad8acf7",
+      "demo/sources/manifest.json": "5e29cdfcdf858efcb313c1a9a84b1a0e3888a60dc32c863982bcb488b90580dc",
+      "src/lovogit/agent/comparer/prompts.py": "19347878a5b596529df52797e965ebea1bfc7f04322d19ae117a0dbceee98012",
+      "src/lovogit/agent/tools/repo_search.py": "8ad1c23d0383cd3b62a4661d7d28b276d802ac8cbf9f61bd605598d89bceb89a"
+    },
+    "comparison_baseline": "20261130T171959Z-demo-evaluation-2sc_wu_n"
+  },
+  "document_url_note": "Pages document records the first measurement; metrics.md is the current report",
+  "project_measurement": {
+    "case": "parcelwatch",
+    "run_id": "20261201T113204Z-demo-parcelwatch-34ma9xdl",
+    "run": "artifacts/runs/20261201T113204Z-demo-parcelwatch-34ma9xdl",
+    "success": false,
+    "reason": "ожидалось [('parcelwatch/carrier.py', 15), ('parcelwatch/notifications.py', 14)], получено [('parcelwatch/carrier.py', 15), ('parcelwatch/health.py', 8), ('parcelwatch/notifications.py', 14), ('parcelwatch/proxy_pool.py', 1), ('parcelwatch/settings.py', 8), ('requirements.txt', 1)]",
+    "expected_locations": [
+      {
+        "file": "parcelwatch/carrier.py",
+        "line": 15
+      },
+      {
+        "file": "parcelwatch/notifications.py",
+        "line": 14
+      }
+    ],
+    "actual_locations": [
+      [
+        "parcelwatch/carrier.py",
+        15
+      ],
+      [
+        "parcelwatch/health.py",
+        8
+      ],
+      [
+        "parcelwatch/notifications.py",
+        14
+      ],
+      [
+        "parcelwatch/proxy_pool.py",
+        1
+      ],
+      [
+        "parcelwatch/settings.py",
+        8
+      ],
+      [
+        "requirements.txt",
+        1
+      ]
+    ],
+    "true_positives": 2,
+    "false_positives": 4,
+    "false_negatives": 0,
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "seconds": 65.0494800000015,
+    "sample_size": 1,
+    "note": "Scored saved completed run; no new model call; not included in six-case measurement"
+  }
+}

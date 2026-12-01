@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/encode/httpx/releases/tag/0.28.0",
+  "sha256": "7d3e3290d7d499c25bc1eadfe2cd3ba5b843cd9556075c105501b144cecd02f0",
+  "scope": "full release notes body",
+  "provenance": "saved project run httpx-0.27.2-to-0.28.0-saved, source.md",
+  "release_date": "2024-11-28"
+}

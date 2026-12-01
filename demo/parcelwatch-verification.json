@@ -1,0 +1,22 @@
+{
+  "run_id": "20261201T113204Z-demo-parcelwatch-34ma9xdl",
+  "run": "artifacts/runs/20261201T113204Z-demo-parcelwatch-34ma9xdl",
+  "status": "completed",
+  "seconds": 65.0494800000015,
+  "affected_files_confirmed": [
+    "parcelwatch/carrier.py",
+    "parcelwatch/notifications.py"
+  ],
+  "extra_context_files": [
+    "parcelwatch/health.py",
+    "parcelwatch/proxy_pool.py",
+    "parcelwatch/settings.py",
+    "requirements.txt"
+  ],
+  "related_tests": [
+    "tests/test_delivery.py"
+  ],
+  "project_tests": "6 tests passed with httpx 0.27.2 in an isolated environment",
+  "offline_execution": "PARCEL-42 delivered; one webhook; MockTransport only",
+  "part_of_six_case_metric": false
+}
